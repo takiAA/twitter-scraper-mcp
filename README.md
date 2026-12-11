@@ -48,6 +48,8 @@ npm run setup:twscrape
 npm run build
 ```
 
+For an existing install with X session reads failing during web script loading, update the checkout and rerun `npm run setup:twscrape`. Rebuild the image for Docker deployments. Reuse your existing session database.
+
 Choose a session setup method after signing into x.com in your browser:
 
 ```bash
