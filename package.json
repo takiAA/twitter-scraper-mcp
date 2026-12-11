@@ -31,7 +31,7 @@
   },
   "dependencies": {
     "@modelcontextprotocol/sdk": "^1.32.0",
-    "dotenv": "^16.4.7",
+    "dotenv": "^18.0.5",
     "htmlparser2": "^12.0.0",
     "https-proxy-agent": "^9.1.0",
     "twitter-api-v2": "^1.29.1",
