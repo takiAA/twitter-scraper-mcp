@@ -17,9 +17,11 @@ flowchart LR
 
 The TypeScript MCP service retains existing tool names, input keys and JSON text compatibility. `src/scrape-tools.ts` declares the additional read-only tools; `src/server.ts` registers schemas/annotations. `src/twitter.ts` chooses providers explicitly. `src/twscrape.ts` starts a Python process without a shell, sends a validated JSON request through stdin, limits output to 4 MiB, enforces deadlines and owns shutdown. It does not forward raw worker stderr or credentials.
 
-`python/worker.py` uses twscrape 0.20.1. The database is local and writable because twscrape tracks account state and endpoint locks. Telemetry and raw authenticated logs are disabled. Missing sessions, unavailable accounts, parser warnings and upstream failures are explicit. Account waits use `raise_when_no_account=True` and `wait_timeout=0`. Read retries and account selection inside twscrape still exist within the wrapper's deadline; no claim of exactly one HTTP request is made.
+`python/worker.py` uses the twscrape version pinned in `requirements.txt`. The database is local and writable because twscrape tracks account state and endpoint locks. Telemetry and raw authenticated logs are disabled. Missing sessions, unavailable accounts, parser warnings and upstream failures are explicit. Account waits use `raise_when_no_account=True` and `wait_timeout=0`. Read retries and account selection inside twscrape still exist within the wrapper's deadline; no claim of exactly one HTTP request is made.
 
 Parsed generators are closed with `aclosing`, IDs retain precision, duplicate IDs are suppressed and returned collections have a hard cap. Session calls are serialized by rejecting concurrent requests with `SERVER_BUSY`; there is no unbounded queue. Python cancellation releases generators when possible; a hard process kill can leave locks until their normal expiry. The service never clears upstream cooldowns automatically.
+
+`src/session-pagination.ts` keeps short-lived, bounded continuation snapshots in memory. Search/timeline workers read raw twscrape pages, then normalize only actual timeline entries in order; quoted posts remain context. The pager preserves overflow, suppresses repeated IDs across pages, binds tokens to inputs and shares the operation deadline across workers. No cursor, response or browser credential is persisted by the pager. Internal twscrape cursor/entry helpers are a version-specific dependency covered by isolated tests and explicit live checks.
 
 ## Provider contracts
 
