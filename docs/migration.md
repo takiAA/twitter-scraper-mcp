@@ -12,3 +12,7 @@
 10. Docker now includes Python/twscrape; mount a writable account-data directory or use the Compose session volume. See the Docker guide for importing a session.
 
 Live verification is recorded in `docs/verification.md`. Tool registration and mocked authentication do not establish account-level success. One explicitly authorized temporary session post was published, read back and deleted, then returned `NOT_FOUND`. Official API writes have not been tested with live developer credentials.
+
+## X web script compatibility
+
+The Python worker now pins twscrape 0.21.1, including its required HTTP and certificate dependencies. This restores session reads when 0.20.1 fails to locate X's signing script. On local installs, rerun `npm run setup:twscrape`. On Docker deployments, rebuild the image. Keep the existing account database.
