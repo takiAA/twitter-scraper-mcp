@@ -13,6 +13,6 @@ loguru==0.8.0
 py-machineid==1.0.0
 pycparser==3.12
 PyOTP==2.10.0
-soupsieve==2.10
+soupsieve==4.1.4
 twscrape==0.21.1
 typing_extensions==4.16.0
