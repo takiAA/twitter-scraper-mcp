@@ -48,6 +48,8 @@ npm run setup:twscrape
 npm run build
 ```
 
+已有安装若在加载 X 网页脚本时抓取失败，请更新代码后重新执行 `npm run setup:twscrape`。Docker 部署需重新构建镜像，原有会话数据库可以继续使用。
+
 先在浏览器登录 x.com，再选择一种导入方式：
 
 ```bash
