@@ -36,7 +36,7 @@
     "https-proxy-agent": "^9.1.0",
     "twitter-api-v2": "^1.29.1",
     "undici": "^8.11.2",
-    "zod": "^3.25.76"
+    "zod": "^4.6.7"
   },
   "devDependencies": {
     "@steipete/sweet-cookie": "0.4.4",
